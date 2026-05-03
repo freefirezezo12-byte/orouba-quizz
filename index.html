@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة عـروبـة التعليمية | 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #0a0c10;
+            --glass-bg: rgba(17, 25, 40, 0.75);
+            --neon-blue: #00d2ff;
+            --neon-purple: #9d50bb;
+            --text-main: #ffffff;
+            --accent: #00ffcc;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at center, #1a1c2c 0%, #0a0a0a 100%);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .main-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.125);
+            border-radius: 30px;
+            padding: 40px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.2);
+            position: relative;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-arooba {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            font-size: 60px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.5));
+            display: inline-block;
+            position: relative;
+        }
+
+        .logo-arooba::after {
+            content: 'OROUBA PLATFORM';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            letter-spacing: 6px;
+            color: var(--accent);
+            opacity: 0.8;
+            white-space: nowrap;
+        }
+
+        .timer-icon {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        .progress-bar-container {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        #progress-active {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--neon-blue), var(--accent));
+            transition: 0.5s ease;
+        }
+
+        .question-area {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-card:hover {
+            background: rgba(0, 210, 255, 0.1);
+            border-color: var(--neon-blue);
+            transform: translateX(-5px);
+        }
+
+        .option-card.selected {
+            background: linear-gradient(45deg, rgba(0, 210, 255, 0.2), rgba(157, 80, 187, 0.2));
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+        }
+
+        .btn-glow {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            width: 100%;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.5);
+        }
+
+        input[type="text"] {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 18px;
+            border-radius: 15px;
+            color: white;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-align: center;
+            outline: none;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div id="intro">
+        <div class="logo-container">
+            <div class="logo-arooba">عـروبـة</div>
+        </div>
+        <p style="text-align: center; opacity: 0.8; margin-bottom: 30px;">نظام التقييم المتقدم - لغة عربية 2026</p>
+        <input type="text" id="stu-name" placeholder="أدخل اسمك الثلاثي للمصادقة">
+        <button class="btn-glow" onclick="start()"><i class="fas fa-bolt"></i> دخول الاختبار</button>
+    </div>
+
+    <div id="quiz" class="hidden">
+        <div class="timer-icon"><i class="fas fa-clock"></i> <span id="timer">20:00</span></div>
+        <div class="progress-bar-container"><div id="progress-active"></div></div>
+        <div id="content"></div>
+        <button class="btn-glow" id="action-btn" onclick="next()">السؤال التالي <i class="fas fa-chevron-left"></i></button>
+    </div>
+
+    <div id="finish" class="hidden" style="text-align: center;">
+        <i class="fas fa-trophy" style="font-size: 80px; color: var(--accent); margin-bottom: 20px; filter: drop-shadow(0 0 10px var(--accent));"></i>
+        <h2>تم التقييم بنجاح!</h2>
+        <p>البطل: <span id="display-name" style="color: var(--neon-blue); font-weight: bold;"></span></p>
+        <p>تم إرسال تقرير إجاباتك المشفرة إلى قاعدة بيانات المعلم.</p>
+    </div>
+</div>
+
+<form id="mail-form" action="https://formspree.io/f/xvzlzljp" method="POST" class="hidden">
+    <input type="hidden" name="Name" id="m-name">
+    <input type="hidden" name="Result" id="m-score">
+</form>
+
+<script>
+    const questions = [
+        // تم توزيع الإجابات (a) عشوائياً بين 0 و 3 لضمان عدم التكرار
+        { q: "ما أروعَ تضحيةَ أبطالنا! .. إعراب كلمة 'تضحية':", options: ["نعت منصوب", "مفعول به (متعجب منه)", "فاعل مرفوع", "مضاف إليه"], a: 1 },
+        { q: "نحن -المصريين- أصحاب تاريخ عريق. كلمة 'المصريين' منصوبة لأنها:", options: ["مفعول به على الاختصاص", "حال", "منادى", "تمييز"], a: 0 },
+        { q: "لا مقصراً في عمله ممدوح. نوع اسم 'لا' في الجملة:", options: ["مفرد", "مضاف", "خامل", "شبيه بالمضاف"], a: 3 },
+        { q: "اسم الفعل 'هيهات' يعطي معنى:", options: ["أتعجب", "بعد", "أتألم", "أسرع"], a: 1 },
+        { q: "أكرمْ بالمجتهد! .. إعراب كلمة 'المجتهد' فاعل مجرور لفظاً مرفوع محلاً. نوع الصيغة:", options: ["أفعلُ به", "يفعل به", "أفعِلْ به", "ما أفعله"], a: 2 },
+        { q: "'وي' لمن يضيع وقته. معنى اسم الفعل 'وي':", options: ["أحزن", "بعد", "أسرع", "أتعجب"], a: 3 },
+        { q: "شاع الغزل الصريح في العصر العباسي بسبب:", options: ["التحلل الخلقي واختلاط العرب بالأمم الأخرى", "قوة اللغة العربية", "الزهاد", "القيم البدوية"], a: 0 },
+        { q: "رائد الاتجاه الوجداني (الرومانتيكية) في الشعر العربي هو:", options: ["أحمد شوقي", "خليل مطران", "حافظ إبراهيم", "البارودي"], a: 1 },
+        { q: "تميز الأدب الأندلسي بظهور فن شعري جديد هو:", options: ["المعلقات", "النقائض", "الموشحات", "الغزل العذري"], a: 2 },
+        { q: "قال تعالى: 'ولا تجعل يدك مغلولة إلى عنقك'. النهي هنا غرضه:", options: ["التمني", "التحذير من البخل", "الدعاء", "التهديد"], a: 1 },
+        { q: "باع قطز وجلنار في سوق الرقيق بدمشق، وكان اسمهما الحقيقي:", options: ["علي وفاطمة", "سيف وبيبرس", "جلال ورضية", "محمود وجهاد"], a: 3 },
+        { q: "الدافع الحقيقي لقطز لخوض معركة عين جالوت هو:", options: ["حماية الإسلام من خطر التتار", "حب السلطة", "المال", "الانتقام من بيبرس"], a: 0 },
+        { q: "من التي قامت بإدارة شئون مصر بعد وفاة الصالح أيوب وأخفت موته؟", options: ["جلنار", "شجر الدر", "رضية الدين", "ست الشام"], a: 1 },
+        { q: "يرى الرافعي في مقال 'اللغة والهوية' أن اللغة هي:", options: ["مجرد أصوات", "وسيلة تجارة", "ترجمان الأمة وعنوان قوتها", "شيء ثانوي"], a: 2 },
+        { q: "في نص 'عتاب اللغة العربية'، تفتخر اللغة العربية بأنها:", options: ["لغة القرآن الواسعة", "لغة العلم الحديث", "لغة صعبة", "لغة منقرضة"], a: 0 }
+    ];
+
+    let curr = 0, score = 0, selected = null, timer, timeLeft = 1200;
+
+    function start() {
+        const name = document.getElementById('stu-name').value;
+        if(name.length < 5) return alert("يرجى إدخال الاسم الثلاثي لاعتماد النتيجة!");
+        document.getElementById('intro').classList.add('hidden');
+        document.getElementById('quiz').classList.remove('hidden');
+        load();
+        startTimer();
+    }
+
+    function load() {
+        selected = null;
+        const q = questions[curr];
+        document.getElementById('content').innerHTML = `
+            <div class="question-area">${curr + 1}. ${q.q}</div>
+            <div class="options-container">
+                ${q.options.map((opt, i) => `
+                    <div class="option-card" onclick="pick(this, ${i})">
+                        <i class="far fa-circle" style="margin-left:15px"></i> 
+                        ${opt}
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        document.getElementById('progress-active').style.width = ((curr/questions.length)*100) + "%";
+    }
+
+    function pick(el, i) {
+        document.querySelectorAll('.option-card').forEach(o => {
+            o.classList.remove('selected');
+            o.querySelector('i').className = 'far fa-circle';
+        });
+        el.classList.add('selected');
+        el.querySelector('i').className = 'fas fa-check-circle';
+        selected = i;
+    }
+
+    function next() {
+        if(selected === null) return alert("اختر إجابة للمتابعة!");
+        if(selected === questions[curr].a) score++;
+        curr++;
+        if(curr < questions.length) {
+            load();
+            if(curr === questions.length - 1) document.getElementById('action-btn').innerHTML = 'إنهاء التقييم وإرسال النتائج <i class="fas fa-paper-plane"></i>';
+        } else {
+            finish();
+        }
+    }
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let m = Math.floor(timeLeft/60), s = timeLeft%60;
+            document.getElementById('timer').innerText = `${m}:${s<10?'0'+s:s}`;
+            if(timeLeft <= 0) finish();
+        }, 1000);
+    }
+
+    function finish() {
+        clearInterval(timer);
+        const name = document.getElementById('stu-name').value;
+        document.getElementById('quiz').classList.add('hidden');
+        document.getElementById('finish').classList.remove('hidden');
+        document.getElementById('display-name').innerText = name;
+        
+        document.getElementById('m-name').value = name;
+        document.getElementById('m-score').value = `${score} من ${questions.length}`;
+        const f = document.getElementById('mail-form');
+        fetch(f.action, {
+            method: 'POST',
+            body: new FormData(f),
+            headers: {'Accept': 'application/json'}
+        });
+    }
+</script>
+</body>
+</html>
